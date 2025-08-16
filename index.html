@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConversIA - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>ConversIA</h1>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active"><a href="index.html"><span>Dashboard</span></a></li>
+                    <li><a href="criar-conteudo.html"><span>Criar Conteúdo</span></a></li>
+                    <li><a href="ajustar-campanha.html"><span>Ajustar Campanha</span></a></li>
+                    <li><a href="relatorios.html"><span>Relatórios</span></a></li>
+                    <li><a href="configuracoes.html"><span>Configurações</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h2>Bem-vindo</h2>
+            </header>
+
+            <section class="kpi-cards">
+                <div class="card">
+                    <div class="card-title">Vendas do Mês</div>
+                    <div class="card-value">R$ 12.500</div>
+                    <div class="card-trend">+10%</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">CTR</div>
+                    <div class="card-value">3.2%</div>
+                    <div class="card-trend">+5%</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Previsão de Faturamento</div>
+                    <div class="card-value">R$ 15.000</div>
+                    <div class="card-trend">+8%</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Novos Leads Captados</div>
+                    <div class="card-value">250</div>
+                    <div class="card-trend">+12%</div>
+                </div>
+            </section>
+
+            <section class="sales-evolution">
+                <div class="section-title">Evolução das Vendas</div>
+                <div class="sales-summary">
+                    <span class="value">R$ 12.500</span>
+                    <span class="period">Últimas 4 Semanas +10%</span>
+                </div>
+                <div class="chart-placeholder">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </section>
+
+            <section class="content-creation">
+                <div class="form-container">
+                    <textarea placeholder="Digite o tema ou produto para gerar copy"></textarea>
+                    <div class="dropdown-group">
+                        <select class="dropdown">
+                            <option>Selecione o Tom de Voz</option>
+                        </select>
+                        <select class="dropdown">
+                            <option>Selecione o Canal</option>
+                        </select>
+                    </div>
+                    <button class="button generate-btn">Gerar Conteúdo com IA</button>
+                    <button onclick="window.location.href='ajustar-campanha.html'" class="button adjust-btn">Ajustar Campanha</button>
+                </div>
+                <div id="resultado-ia" class="generated-content-area"></div>
+            </section>
+        </main>
+
+    </div>
+
+    <footer class="footer">
+        <p>ConversIA - Potencializando conversões com Inteligência Artificial</p>
+    </footer>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // --- 1. Gráfico de Vendas ---
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+                datasets: [{
+                    label: 'Vendas (R$)',
+                    data: [11000, 11500, 12000, 12500],
+                    borderColor: '#3498db',
+                    tension: 0.4,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: false }
+                }
+            }
+        });
+
+        // --- 2. Simulação do Botão "Gerar Conteúdo" ---
+        const generateBtn = document.querySelector('.generate-btn');
+        const textarea = document.querySelector('textarea');
+        const resultadoDiv = document.getElementById('resultado-ia');
+
+        generateBtn.addEventListener('click', () => {
+            const prompt = textarea.value;
+            if (prompt.trim() !== '') {
+                resultadoDiv.innerHTML = `
+                    <p style="color: #2c3e50; font-weight: bold;">Conteúdo Gerado:</p>
+                    <p>Aqui está o seu texto otimizado para a palavra-chave "${prompt}".</p>
+                    <p style="font-style: italic; font-size: 14px; color: #7f8c8d;">(Esta é uma simulação. Em uma versão real, o texto viria de uma API de IA.)</p>
+                `;
+            } else {
+                resultadoDiv.innerHTML = `<p style="color: red;">Por favor, digite um tema ou produto para gerar o conteúdo.</p>`;
+            }
+        });
+    </script>
+
+</body>
+</html>
